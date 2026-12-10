@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雲水禪・你用對了嗎？｜IG 限動影片試作</title>
+<style>
+  body{margin:0;background:#E4ECE2;color:#24302A;font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif}
+  header{padding:28px 32px 8px;text-align:center}
+  h1{margin:0;font-size:30px;color:#33503F;letter-spacing:2px}
+  .sub{margin-top:8px;color:#4C5A50;font-size:17px;line-height:1.7}
+  .grid{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;padding:20px 24px 12px}
+  .item{background:#FFFDF8;border-radius:22px;box-shadow:0 6px 0 #CBD8C7;padding:16px;width:min(300px,86vw)}
+  video{width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;display:block;cursor:pointer}
+  .t{margin-top:12px;font-weight:900;font-size:20px;color:#33503F}
+  .d{margin-top:4px;font-size:15px;color:#4C5A50;line-height:1.6}
+  .src{margin-top:6px;font-size:13px;color:#6E8476}
+  .bar{text-align:center;margin:6px 0 4px}
+  button{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:999px;padding:10px 26px;background:#33503F;color:#FFFDF8;cursor:pointer}
+  .note{max-width:960px;margin:14px auto 36px;padding:18px 24px;background:#FFFDF8;border-radius:18px;font-size:15px;line-height:1.8;color:#4C5A50}
+  .note b{color:#33503F}
+</style>
+</head>
+<body>
+<header>
+  <h1>🪷 雲水禪・你用對了嗎？</h1>
+  <div class="sub">IG 限時動態新系列｜用小滿表情和翻卡片，25 秒認識一個常被誤用的佛教用語</div>
+</header>
+<div class="bar"><button id="all">▶ 三支依序播放</button></div>
+<div class="grid">
+  <div class="item">
+    <video src="01_隨喜.mp4" controls playsinline preload="metadata"></video>
+    <div class="t">NO.01 隨喜</div>
+    <div class="d">≠ 隨便給一點<br>＝ 替別人的好事歡喜</div>
+    <div class="src">星雲大師《六祖壇經講話2》p018</div>
+  </div>
+  <div class="item">
+    <video src="02_隨緣.mp4" controls playsinline preload="metadata"></video>
+    <div class="t">NO.02 隨緣</div>
+    <div class="d">≠ 隨便、算了<br>＝ 順著因緣盡心做好</div>
+    <div class="src">星雲大師《人間萬事4》p080</div>
+  </div>
+  <div class="item">
+    <video src="03_放下.mp4" controls playsinline preload="metadata"></video>
+    <div class="t">NO.03 放下</div>
+    <div class="d">≠ 放棄、什麼都不管<br>＝ 放下心中的執著</div>
+    <div class="src">星雲大師《主題演說：當代人心思潮》p303</div>
+  </div>
+</div>
+<div class="note">
+  <b>製作方式</b>：卡片與影片由 AI 程式自動產生，每篇只要寫好詞條（誤會、原意、生活例子、全集原句），一行指令就出 3 張卡片和 25 秒影片。<br>
+  <b>影片內容</b>：翻卡片轉場（對齊音樂拍點）、背景音樂、小滿頭貼動態（彈出、呼吸、嚇一跳）、音效（翻頁「嗖」、答錯「登登」、答對「叮鈴」）、刪除線與螢光筆小動畫。<br>
+  <b>引文</b>：結尾皆為《星雲大師全集》原句，已逐字核對並附出處。<br>
+  <b>背景音樂</b>：Curious Cat（Jim Hustwit），取自 Meta 聲音資料庫，可用於 FB／IG 商業帳號。
+</div>
+<script>
+  const vs=[...document.querySelectorAll('video')];
+  vs.forEach((v,i)=>v.addEventListener('play',()=>vs.forEach(o=>{if(o!==v)o.pause()})));
+  document.getElementById('all').onclick=()=>{
+    let i=0;const go=()=>{if(i>=vs.length)return;const v=vs[i++];v.currentTime=0;v.scrollIntoView({behavior:'smooth',block:'center'});v.play();v.onended=go};go();
+  };
+</script>
+</body>
+</html>
