@@ -28,10 +28,34 @@
 <body>
 <header>
   <h1><img src="小滿.png" alt="小滿" style="height:1.5em;vertical-align:-0.38em;margin-right:10px">雲水禪・你用對了嗎？</h1>
-  <div class="sub">IG Reels 新系列｜用小滿表情和翻卡片，25 秒認識一個常被誤用的佛教用語</div>
+  <div class="sub">IG Reels 新系列｜用雲水禪角色的表情和翻卡片，25 秒認識一個常被誤用的佛教用語</div>
 </header>
-<div class="sub" style="text-align:center;margin-bottom:6px"><b>第一週・小滿</b><br>12/14（一）、12/16（三）、12/18（五）<span style="white-space:nowrap">晚上 8 點</span></div>
-<div class="bar"><button id="all">▶ 全部依序播放</button></div>
+<div class="sub" style="text-align:center;margin-bottom:6px"><b>第二週・小龍</b><br>12/21（一）、12/23（三）、12/25（五）<span style="white-space:nowrap">晚上 8 點</span></div>
+<div class="bar"><button id="all">▶ 第二週依序播放</button></div>
+<div class="grid" id="now">
+  <div class="item">
+    <video src="04_慈悲.mp4" controls playsinline preload="metadata"></video>
+    <div class="t">NO.04 慈悲</div>
+    <div class="d">≠ 當好好先生、有求必應<br>＝ 給人快樂、拔除痛苦</div>
+    <div class="src">星雲大師《講演集9》p180</div>
+    <div class="cap"><div class="lab" style="font-size:12px;color:#7C858B;font-weight:700">Reels 文案</div><div class="q">對人好，就是什麼都答應嗎？</div><div class="h">#佛光山 #fgs #星雲大師 #人間佛教 #佛法 #雲水禪 #你用對了嗎 #慈悲</div><button class="cp">複製文案</button></div>
+  </div>
+  <div class="item">
+    <video src="05_功德.mp4" controls playsinline preload="metadata"></video>
+    <div class="t">NO.05 功德</div>
+    <div class="d">≠ 捐越多錢，功德越大<br>＝ 歡喜心做的每件好事</div>
+    <div class="src">星雲大師《星雲日記23》p188</div>
+    <div class="cap"><div class="lab" style="font-size:12px;color:#7C858B;font-weight:700">Reels 文案</div><div class="q">功德，是用錢多錢少來算的嗎？</div><div class="h">#佛光山 #fgs #星雲大師 #人間佛教 #佛法 #雲水禪 #你用對了嗎 #功德</div><button class="cp">複製文案</button></div>
+  </div>
+  <div class="item">
+    <video src="06_無常.mp4" controls playsinline preload="metadata"></video>
+    <div class="t">NO.06 無常</div>
+    <div class="d">≠ 不吉利、只會變壞<br>＝ 一切都會變，壞也能變好</div>
+    <div class="src">星雲大師《迷悟之間1》p078</div>
+    <div class="cap"><div class="lab" style="font-size:12px;color:#7C858B;font-weight:700">Reels 文案</div><div class="q">聽到「無常」，你會覺得不吉利嗎？</div><div class="h">#佛光山 #fgs #星雲大師 #人間佛教 #佛法 #雲水禪 #你用對了嗎 #無常</div><button class="cp">複製文案</button></div>
+  </div>
+</div>
+<div class="sub" style="text-align:center;margin:26px 0 6px"><b>第一週・小滿</b><br>12/14（一）、12/16（三）、12/18（五）<span style="white-space:nowrap">晚上 8 點</span></div>
 <div class="grid">
   <div class="item">
     <video src="01_隨喜.mp4" controls playsinline preload="metadata"></video>
@@ -57,7 +81,7 @@
 </div>
 <div class="note">
   <b>製作方式</b>：卡片與影片由 AI 程式自動產生，每篇只要寫好詞條（誤會、原意、全集原句），一行指令就出 3 張卡片和 25 秒影片。<br>
-  <b>影片內容</b>：翻卡片轉場（對齊音樂拍點）、背景音樂、小滿頭貼動態（彈出、呼吸、嚇一跳）、音效（翻頁「嗖」、答錯「登登」、答對「叮鈴」）、刪除線與螢光筆小動畫。<br>
+  <b>影片內容</b>：翻卡片轉場（對齊音樂拍點）、背景音樂、角色頭貼動態（彈出、呼吸、嚇一跳）、音效（翻頁「嗖」、答錯「登登」、答對「叮鈴」）、刪除線與螢光筆小動畫。<br>
   <b>引文</b>：結尾皆為《星雲大師全集》原句，已逐字核對並附出處。<br>
   <b>背景音樂</b>：Curious Cat（Jim Hustwit），取自 Meta 聲音資料庫，可用於 FB／IG 商業帳號。
 </div>
@@ -65,7 +89,7 @@
   const vs=[...document.querySelectorAll('video')];
   vs.forEach((v,i)=>v.addEventListener('play',()=>vs.forEach(o=>{if(o!==v)o.pause()})));
   document.getElementById('all').onclick=()=>{
-    let i=0;const go=()=>{if(i>=vs.length)return;const v=vs[i++];v.currentTime=0;v.scrollIntoView({behavior:'smooth',block:'center'});v.play();v.onended=go};go();
+    const ws=[...document.querySelectorAll('#now video')];let i=0;const go=()=>{if(i>=ws.length)return;const v=ws[i++];v.currentTime=0;v.scrollIntoView({behavior:'smooth',block:'center'});v.play();v.onended=go};go();
   };
   document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{
     const c=b.parentElement;const t=c.querySelector('.q').textContent+'\n\n'+c.querySelector('.h').textContent;
